@@ -1,0 +1,58 @@
+==================================================
+  INVENTORY MANAGER - COPY KARNE KE STEPS
+==================================================
+
+STEP 1: Ye folders COPY karo aur project mein PASTE karo
+----------------------------------------------------------
+D:\xampp\htdocs\inventory_manager\ mein paste karo:
+
+  app\
+  database\
+  resources\
+  routes\
+
+Replace existing files = YES (Haan)
+
+STEP 2: Migration files check karo
+------------------------------------
+database\migrations\ mein SIRF ye files honi chahiye:
+  2014_10_12_000000_create_users_table.php
+  2014_10_12_100000_create_password_reset_tokens_table.php
+  2014_10_12_100000_create_password_resets_table.php
+  2019_08_19_000000_create_failed_jobs_table.php
+  2019_12_14_000001_create_personal_access_tokens_table.php
+  2024_01_01_000001_create_categories_table.php
+  2024_01_01_000002_create_products_table.php
+
+Koi aur 2026_xxxx file hai toh DELETE karo!
+
+STEP 3: CMD as Administrator mein ye chalao
+--------------------------------------------
+  d:
+  cd d:\xampp\htdocs\inventory_manager
+  php artisan migrate:fresh
+  php artisan db:seed
+  php artisan serve
+
+STEP 4: Browser mein kholo
+----------------------------
+  http://127.0.0.1:8000/register
+
+STEP 5: Test karo
+------------------
+  1. Register → Login → Dashboard
+  2. 5 Categories + 10 Products already loaded!
+  3. Low Stock Alert dashboard pe dikhega
+  4. Empty form submit = validation errors
+  5. /abcxyz = custom 404 page
+
+==================================================
+FEATURES COVERED:
+  Middleware     - Auth on all routes
+  Validation     - All forms validated
+  Error Handling - 404 page + delete protection
+  Session        - Login + last visited time
+  URL Generation - route() helper
+  Blade Templates - @extends @yield @section
+  Security       - CSRF + password hashing
+==================================================
